@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "slugknife"
+dynamic = ["version"]
+description = "Language-aware slugs with the same result in Python, JavaScript and the Django admin (ä → ae)."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.9"
+dependencies = []
+classifiers = [
+    "Framework :: Django",
+    "Framework :: Django :: 4.2",
+    "Framework :: Django :: 5.2",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: JavaScript",
+]
+
+[project.optional-dependencies]
+django = ["Django>=4.2"]
+test = ["pytest", "Django>=4.2", "django-extensions"]
+
+[project.urls]
+Repository = "https://github.com/seamless-de/slugknife"
+
+[tool.setuptools.dynamic]
+version = {attr = "slugknife.__version__"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+slugknife = [
+    "tables.json",
+    "js/*.js",
+    "contrib/django/static/admin/js/*.js",
+    "contrib/django/static/slugknife/*.js",
+    "contrib/django/templates/admin/*.html",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

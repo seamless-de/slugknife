@@ -1,0 +1,9 @@
+{% load static slugknife %}
+<script id="slugknife-settings"
+        src="{% static "slugknife/settings.js" %}"
+        data-language="{% slugknife_language %}">
+</script>
+<script id="django-admin-prepopulated-fields-constants"
+        src="{% static "admin/js/prepopulate_init.js" %}"
+        data-prepopulated-fields="{{ prepopulated_fields_json }}">
+</script>
